@@ -257,13 +257,20 @@ def scan_roots(roots: list, include_drive_root: bool) -> tuple:
         account_file(size, resolve_target(path.lower(), exact_map, targets), disk_bucket, profile_bucket)
 
     stack = []
-    seen_roots = set()
+    accepted = []  # (normpath, lower): вложенный корень посчитал бы поддерево дважды
     for root in roots:
         root_norm = os.path.normpath(root)
         root_lower = root_norm.lower()
-        if root_lower in seen_roots:
+        if any(root_lower == low for _, low in accepted):
             continue
-        seen_roots.add(root_lower)
+        nested = next((norm for norm, low in accepted
+                       if root_lower.startswith(low + os.sep) or low.startswith(root_lower + os.sep)),
+                      None)
+        if nested is not None:
+            print(f"[diskscan] корень {root_norm} вложен в {nested}: пропускаю,"
+                  f" чтобы не считать одно поддерево дважды", file=sys.stderr)
+            continue
+        accepted.append((root_norm, root_lower))
         if os.path.isfile(with_long_prefix(root_norm)):
             process_single_file(root_norm)
             continue
@@ -396,15 +403,18 @@ def render_targets_table(rows: list, with_files: bool) -> list:
     """Строки таблицы целей; колонка "файлов" нужна только в полном отчёте."""
     if not rows:
         return ["(нет данных)"]
-    name_width = max([len("цель")] + [len(row["name"]) for row in rows])
+    # пометка прямо в имени: в stdout и отчёте видно сразу, что reference не чистят
+    names = [row["name"] + (" (не удалять руками)" if row["cls"] == "reference" else "")
+             for row in rows]
+    name_width = max([len("цель")] + [len(name) for name in names])
     files_width = max([len("файлов")] + [len(str(row["files"])) for row in rows])
     header = f"{'GB':>8}  {'класс':<9}  {'цель':<{name_width}}"
     if with_files:
         header += f"  {'файлов':>{files_width}}"
     header += "  путь"
     lines = [header, "-" * len(header)]
-    for row in rows:
-        line = f"{row['bytes'] / GB:8.2f}  {row['cls']:<9}  {row['name']:<{name_width}}"
+    for row, name in zip(rows, names):
+        line = f"{row['bytes'] / GB:8.2f}  {row['cls']:<9}  {name:<{name_width}}"
         if with_files:
             line += f"  {row['files']:>{files_width}}"
         lines.append(line + f"  {row['path']}")
@@ -493,12 +503,17 @@ def write_report_file(result: dict, runtime: float) -> None:
 
 
 def run_full_scan(roots: list, test_mode: bool) -> dict:
-    """Полный пересчёт с записью кеша; при --roots файлы корня C: не трогаем."""
+    """Полный пересчёт; кеш пишут только стандартные корни.
+
+    Тестовый запуск с --roots пишет в общий кеш нельзя: следующий обычный
+    запуск взял бы объёмы маленькой тестовой папки как отчёт по всему диску.
+    """
     # если корень - сам C:\, его файлы и так посчитает обход, дубль не нужен
     include_drive_root = not test_mode and DRIVE_BASE.lower() not in [r.lower() for r in roots]
     targets, disk_children, profile_children, totals = scan_roots(roots, include_drive_root)
     result = build_result(roots, targets, disk_children, profile_children, totals)
-    save_cache(result)
+    if not test_mode:
+        save_cache(result)
     return result
 
 
@@ -524,12 +539,14 @@ def main() -> int:
             print("Список корней пуст: после разбора --roots не осталось путей.", file=sys.stderr)
             return 1
 
-    result = None if args.fresh else load_fresh_cache()
+    # тестовый режим кеш не читает и не пишет: его корни другие, и объёмы
+    # из кеша полного скана ввели бы в заблуждение при планировании чистки
+    result = None if (args.fresh or test_mode) else load_fresh_cache()
     if result is not None:
         cached_roots = [os.path.normpath(root).lower() for root in result.get("roots", [])]
         if cached_roots != [os.path.normpath(root).lower() for root in roots]:
-            print(f"[diskscan] в кеше данные по другим корням ({'; '.join(result.get('roots', []))});"
-                  f" для актуального скана запустите с --fresh.", file=sys.stderr)
+            # кеш мог остаться от другой версии скрипта: не рискуем, пересчитываем
+            result = None
     if result is None:
         result = run_full_scan(roots, test_mode)
 

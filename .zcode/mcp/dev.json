@@ -39,7 +39,7 @@
           "C:/Users/stalk/.local/mcp/node_modules/@aeonsparx/clangd-mcp-server/dist/index.js"
         ],
         "env": {
-          "PROJECT_ROOT": "C:/ZCodeLite",
+          "PROJECT_ROOT": "C:/ZCodePCHelper",
           "CLANGD_PATH": "C:/Users/stalk/.local/llvm/bin/clangd.exe",
           "PATH": "C:/Users/stalk/.local/llvm/bin;C:/Windows/System32;C:/Windows"
         },
