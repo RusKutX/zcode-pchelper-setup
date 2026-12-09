@@ -21,5 +21,51 @@
                                            "zcode-guide@zcode-plugins-official":  false,
                                            "zcode-site@zcode-plugins-official":  false
                                        }
-                }
+                },
+    "hooks":  {
+                  "enabled":  true,
+                  "events":  {
+                                 "UserPromptSubmit":  [
+                                                          {
+                                                              "hooks":  [
+                                                                            {
+                                                                                "type":  "process",
+                                                                                "command":  "C:/Users/stalk/.local/bin/uv.exe",
+                                                                                "args":  [
+                                                                                             "run",
+                                                                                             "--no-project",
+                                                                                             "--python",
+                                                                                             "3.12",
+                                                                                             "python",
+                                                                                             "${ZCODE_PROJECT_DIR}/.zcode/hooks/prompt_reminder.py"
+                                                                                         ],
+                                                                                "timeoutMs":  10000,
+                                                                                "statusMessage":  "Напоминание протокола безопасности"
+                                                                            }
+                                                                        ]
+                                                          }
+                                                      ],
+                                 "PostToolUse":  [
+                                                     {
+                                                         "matcher":  "Agent|Skill",
+                                                         "hooks":  [
+                                                                       {
+                                                                           "type":  "process",
+                                                                           "command":  "C:/Users/stalk/.local/bin/uv.exe",
+                                                                           "args":  [
+                                                                                        "run",
+                                                                                        "--no-project",
+                                                                                        "--python",
+                                                                                        "3.12",
+                                                                                        "python",
+                                                                                        "${ZCODE_PROJECT_DIR}/.zcode/hooks/log_tool_use.py"
+                                                                                    ],
+                                                                           "timeoutMs":  10000,
+                                                                           "statusMessage":  "Журнал запусков в .tasks/agent-log.md"
+                                                                       }
+                                                                   ]
+                                                     }
+                                                 ]
+                             }
+              }
 }
