@@ -30,7 +30,7 @@ def main():
         detail = f"{agent_type}: {task}"
     elif tool == "Skill":
         detail = str(tool_input.get("skill") or tool_input.get("command") or "?")
-    project = os.environ.get("ZCODE_PROJECT_DIR") or r"C:\ZCode"
+    project = os.environ.get("ZCODE_PROJECT_DIR") or r"C:\ZCodePCHelper"
     log_path = os.path.join(project, ".tasks", "agent-log.md")
     line = f"- {datetime.now():%d.%m.%Y %H:%M} | {tool} | {detail}\n"
     try:
