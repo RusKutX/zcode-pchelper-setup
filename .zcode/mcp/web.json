@@ -1,0 +1,29 @@
+{
+  "mcp": {
+    "servers": {
+      "fetch": {
+        "command": "C:/Users/stalk/.local/bin/uv.exe",
+        "args": [
+          "run",
+          "--python",
+          "3.12",
+          "--with",
+          "mcp-server-fetch",
+          "python",
+          "-c",
+          "from mcp_server_fetch import main; main()"
+        ],
+        "timeoutMs": 60000
+      },
+      "playwright": {
+        "command": "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node.exe",
+        "args": [
+          "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node_modules/@playwright/mcp/cli.js",
+          "--headless",
+          "--browser",
+          "chromium"
+        ]
+      }
+    }
+  }
+}

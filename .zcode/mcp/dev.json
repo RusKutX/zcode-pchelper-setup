@@ -1,0 +1,50 @@
+{
+  "mcp": {
+    "servers": {
+      "python": {
+        "command": "C:/Users/stalk/.local/bin/uv.exe",
+        "args": [
+          "run",
+          "--python",
+          "3.12",
+          "--with",
+          "mcp-python-interpreter",
+          "--with",
+          "mcp<2",
+          "python",
+          "-c",
+          "from mcp_python_interpreter.main import main; main()"
+        ],
+        "timeoutMs": 60000
+      },
+      "sqlite": {
+        "command": "C:/Users/stalk/.local/bin/uv.exe",
+        "args": [
+          "run",
+          "--python",
+          "3.12",
+          "--with",
+          "mcp-sqlite-tool",
+          "--with",
+          "mcp<2",
+          "python",
+          "-c",
+          "from mcp_sqlite_tool.__main__ import run; run()"
+        ],
+        "timeoutMs": 60000
+      },
+      "clangd": {
+        "command": "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node.exe",
+        "args": [
+          "C:/Users/stalk/.local/mcp/node_modules/@aeonsparx/clangd-mcp-server/dist/index.js"
+        ],
+        "env": {
+          "PROJECT_ROOT": "C:/ZCodeLite",
+          "CLANGD_PATH": "C:/Users/stalk/.local/llvm/bin/clangd.exe",
+          "PATH": "C:/Users/stalk/.local/llvm/bin;C:/Windows/System32;C:/Windows"
+        },
+        "timeoutMs": 60000
+      }
+    }
+  }
+}

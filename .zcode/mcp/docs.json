@@ -1,0 +1,47 @@
+{
+  "mcp": {
+    "servers": {
+      "filesystem": {
+        "command": "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node.exe",
+        "args": [
+          "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+          "C:/Учеба",
+          "C:/Users/stalk/Desktop",
+          "C:/Users/stalk/Downloads",
+          "C:/ZCodeLite"
+        ]
+      },
+      "markitdown": {
+        "command": "C:/Users/stalk/.local/bin/uv.exe",
+        "args": [
+          "run",
+          "--python",
+          "3.12",
+          "--with",
+          "markitdown-mcp",
+          "python",
+          "-c",
+          "from markitdown_mcp.__main__ import main; main()"
+        ],
+        "timeoutMs": 60000
+      },
+      "pandoc": {
+        "command": "C:/Users/stalk/.local/bin/uv.exe",
+        "args": [
+          "run",
+          "--python",
+          "3.12",
+          "--with",
+          "mcp-pandoc",
+          "python",
+          "-c",
+          "from mcp_pandoc import main; main()"
+        ],
+        "env": {
+          "PYPANDOC_PANDOC": "C:/Users/stalk/.local/bin/pandoc.exe"
+        },
+        "timeoutMs": 60000
+      }
+    }
+  }
+}

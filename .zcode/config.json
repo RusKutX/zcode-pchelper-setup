@@ -1,0 +1,25 @@
+{
+    "mcp":  {
+                "servers":  {
+
+                            }
+            },
+    "plugins":  {
+                    "enabledPlugins":  {
+                                           "android-emulator@zcode-plugins-official":  false,
+                                           "browser-use@zcode-plugins-official":  false,
+                                           "computer-use@zcode-plugins-official":  false,
+                                           "documents@zcode-plugins-official":  false,
+                                           "ios-simulator@zcode-plugins-official":  false,
+                                           "pdf@zcode-plugins-official":  false,
+                                           "plugin-creator@zcode-plugins-official":  false,
+                                           "presentations@zcode-plugins-official":  false,
+                                           "restore-legacy-sessions@zcode-plugins-official":  false,
+                                           "skill-creator@zcode-plugins-official":  false,
+                                           "spreadsheets@zcode-plugins-official":  false,
+                                           "visualize@zcode-plugins-official":  false,
+                                           "zcode-guide@zcode-plugins-official":  false,
+                                           "zcode-site@zcode-plugins-official":  false
+                                       }
+                }
+}
